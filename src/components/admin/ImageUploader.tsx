@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { uploadImage } from "@/app/actions";
+
 
 interface ImageUploaderProps {
     onUpload: (url: string) => void;
