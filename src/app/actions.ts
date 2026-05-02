@@ -378,6 +378,8 @@ export async function submitContactMessage(data: { name: string; email: string; 
   await forceRevalidate();
 }
 
+import { createClient } from "@supabase/supabase-js";
+
 // ============ IMAGE UPLOAD ============
 export async function uploadImage(formData: FormData): Promise<string> {
   const file = formData.get("file") as File;
@@ -386,24 +388,34 @@ export async function uploadImage(formData: FormData): Promise<string> {
     throw new Error("No file provided");
   }
 
-  // Vercel Serverless Bypass: Use Catbox CDN for generic image/video hosting
-  // Works without API keys, hosts up to 200MB reliably for production media
-  const cdnData = new FormData();
-  cdnData.append("reqtype", "fileupload");
-  cdnData.append("fileToUpload", file);
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  try {
-    const res = await fetch("https://catbox.moe/user/api.php", {
-      method: "POST",
-      body: cdnData,
+  if (!supabaseUrl || !supabaseKey) {
+    throw new Error("Supabase Storage credentials are missing in Environment Variables");
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseKey);
+
+  const timestamp = Date.now();
+  const ext = file.name.split(".").pop();
+  const filename = `${timestamp}_${Math.random().toString(36).substring(7)}.${ext}`;
+
+  const arrayBuffer = await file.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+
+  const { error } = await supabase.storage
+    .from("portfolio")
+    .upload(filename, buffer, {
+      contentType: file.type,
+      upsert: false,
     });
 
-    if (!res.ok) throw new Error("CDN upload rejected");
-
-    const url = await res.text();
-    return url.trim();
-  } catch (error) {
-    console.error("Upload Error:", error);
-    throw new Error("Erreur serveur lors de l'upload.");
+  if (error) {
+    console.error("Supabase Storage Error:", error);
+    throw new Error("Erreur d'upload vers Supabase Storage");
   }
+
+  const { data } = supabase.storage.from("portfolio").getPublicUrl(filename);
+  return data.publicUrl;
 }
