@@ -50,15 +50,28 @@ export function ImageUploader({ onUpload, currentValue }: ImageUploaderProps) {
         setUploading(true);
 
         try {
-            const formData = new FormData();
-            formData.append("file", file);
+            // 1. Get secure upload token from Server (bypasses 4.5MB Vercel limit)
+            const { getSignedUploadUrl } = await import("@/app/actions");
+            const { path, token, publicUrl } = await getSignedUploadUrl(file.name, file.type);
 
-            const url = await uploadImage(formData);
-            setPreview(url);
-            onUpload(url);
+            // 2. Upload file directly from Browser to Supabase
+            const { createClient } = await import("@supabase/supabase-js");
+            const supabase = createClient(
+                process.env.NEXT_PUBLIC_SUPABASE_URL || "https://bjgkfwephahgryrikbnk.supabase.co",
+                "dummy-anon-key-not-needed-for-signed-uploads"
+            );
+
+            const { error } = await supabase.storage
+                .from("portfolio")
+                .uploadToSignedUrl(path, token, file);
+
+            if (error) throw error;
+
+            setPreview(publicUrl);
+            onUpload(publicUrl);
         } catch (error) {
             console.error("Upload failed:", error);
-            alert("Échec de l'upload");
+            alert("Échec de l'upload. L'image est-elle trop lourde ou avez-vous oublié les variables Vercel ?");
         } finally {
             setUploading(false);
         }

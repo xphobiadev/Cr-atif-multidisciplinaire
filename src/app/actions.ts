@@ -380,42 +380,38 @@ export async function submitContactMessage(data: { name: string; email: string; 
 
 import { createClient } from "@supabase/supabase-js";
 
-// ============ IMAGE UPLOAD ============
-export async function uploadImage(formData: FormData): Promise<string> {
-  const file = formData.get("file") as File;
-
-  if (!file || !file.name) {
-    throw new Error("No file provided");
-  }
-
+// ============ IMAGE UPLOAD (PRESIGNED URL GENERATOR) ============
+// Bypasses Vercel's 4.5MB limit by authorizing the Browser to upload directly
+export async function getSignedUploadUrl(fileName: string, mimeType: string) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    throw new Error("Supabase Storage credentials are missing in Environment Variables");
+    throw new Error("Supabase credentials missing.");
   }
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
   const timestamp = Date.now();
-  const ext = file.name.split(".").pop();
-  const filename = `${timestamp}_${Math.random().toString(36).substring(7)}.${ext}`;
+  const ext = fileName.split(".").pop();
+  const secureFilename = `${timestamp}_${Math.random().toString(36).substring(7)}.${ext}`;
 
-  const arrayBuffer = await file.arrayBuffer();
-  const buffer = Buffer.from(arrayBuffer);
-
-  const { error } = await supabase.storage
+  // Generate a presigned URL that the frontend can use to securely PUT the file
+  const { data, error } = await supabase.storage
     .from("portfolio")
-    .upload(filename, buffer, {
-      contentType: file.type,
-      upsert: false,
-    });
+    .createSignedUploadUrl(secureFilename);
 
-  if (error) {
-    console.error("Supabase Storage Error:", error);
-    throw new Error("Erreur d'upload vers Supabase Storage");
+  if (error || !data) {
+    console.error("Presigned URL Error:", error);
+    throw new Error("Erreur de génération du token d'upload.");
   }
 
-  const { data } = supabase.storage.from("portfolio").getPublicUrl(filename);
-  return data.publicUrl;
+  // Get the future public URL of the file
+  const { data: publicData } = supabase.storage.from("portfolio").getPublicUrl(secureFilename);
+
+  return {
+    path: secureFilename,
+    token: data.token,
+    publicUrl: publicData.publicUrl
+  };
 }
