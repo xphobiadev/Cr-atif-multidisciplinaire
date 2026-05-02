@@ -1,0 +1,137 @@
+{
+  "node": {
+    "405b4e7e839df81698fb598a6a9bbdfe5d47dd4084": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "addProject",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "addProject",
+      "filename": "src/app/actions.ts"
+    },
+    "4089bf463e045163d94c1724bcd3139ca0245b98ac": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteProject",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "deleteProject",
+      "filename": "src/app/actions.ts"
+    },
+    "40744e1a7a91b6088e0e582733b6f785f23437e195": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "toggleMessageRead",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "toggleMessageRead",
+      "filename": "src/app/actions.ts"
+    },
+    "406f9735ce243d5ebb2d06136d30264c331ff20acc": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteMessage",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "deleteMessage",
+      "filename": "src/app/actions.ts"
+    },
+    "407b29787cd235ab668342cb215df0934f0094d766": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "toggleTestimonialActive",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "toggleTestimonialActive",
+      "filename": "src/app/actions.ts"
+    },
+    "409bd9a5af3961aa10bf9e8f2e9a8d365667ad2668": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteTestimonial",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "deleteTestimonial",
+      "filename": "src/app/actions.ts"
+    },
+    "40e1ec2b5c23f8e0aa8f29cd494088930f2720cdb7": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "toggleServiceActive",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "toggleServiceActive",
+      "filename": "src/app/actions.ts"
+    },
+    "404ff04414955917d41450a386f955ce5dd0472fb8": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteService",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "deleteService",
+      "filename": "src/app/actions.ts"
+    },
+    "40f363ddcef91d78fa631a691539356f880dbf8208": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "toggleStatActive",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "toggleStatActive",
+      "filename": "src/app/actions.ts"
+    },
+    "40a74a18eb27a0c5468c4c177cdc67f623a0687f5c": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteStat",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "deleteStat",
+      "filename": "src/app/actions.ts"
+    },
+    "4058088900b4ffbb185bf69c11328261168b98cee7": {
+      "workers": {
+        "app/admin/page": {
+          "moduleId": "[project]/.next-internal/server/app/admin/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/app/actions.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "uploadImage",
+          "filename": "src/app/actions.ts"
+        }
+      },
+      "exportedName": "uploadImage",
+      "filename": "src/app/actions.ts"
+    }
+  },
+  "edge": {}
+}
