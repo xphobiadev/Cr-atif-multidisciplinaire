@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import AdminDashboard from "./AdminDashboard";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage() {
   const [categories, projects, messages, testimonials, services, stats, pages, navigation, skills, caseStudies, galleryItems, djGenres, djEquipment, djPackages] = await Promise.all([
     prisma.category.findMany({ orderBy: { order: "asc" } }),
