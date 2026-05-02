@@ -55,11 +55,14 @@ export function ImageUploader({ onUpload, currentValue }: ImageUploaderProps) {
             const { path, token, publicUrl } = await getSignedUploadUrl(file.name, file.type);
 
             // 2. Upload file directly from Browser to Supabase
+            const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://bjgkfwephahgryrikbnk.supabase.co";
+            const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+            if (!supabaseAnonKey) {
+                throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY is not set. Add it to your Vercel environment variables.");
+            }
+
             const { createClient } = await import("@supabase/supabase-js");
-            const supabase = createClient(
-                process.env.NEXT_PUBLIC_SUPABASE_URL || "https://bjgkfwephahgryrikbnk.supabase.co",
-                "dummy-anon-key-not-needed-for-signed-uploads"
-            );
+            const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
             const { error } = await supabase.storage
                 .from("portfolio")

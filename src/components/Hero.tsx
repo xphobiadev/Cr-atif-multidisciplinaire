@@ -157,12 +157,13 @@ export default function Hero({ settings }: { settings: Record<string, string> })
           object-fit: cover;
           opacity: 0.25; 
           filter: grayscale(100%) contrast(1.1); 
-          z-index: -1;
+          z-index: 1;
         }
 
         .hero-css-aura {
           position: absolute;
           inset: -20%;
+          z-index: 2;
           background: 
             radial-gradient(circle at 50% 50%, rgba(255,0,110,0.18) 0%, transparent 50%),
             radial-gradient(circle at 20% 30%, rgba(139,92,246,0.15) 0%, transparent 40%),
