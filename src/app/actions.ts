@@ -386,17 +386,24 @@ export async function uploadImage(formData: FormData): Promise<string> {
     throw new Error("No file provided");
   }
 
-  const uploadsDir = path.join(process.cwd(), "public", "uploads");
-  await mkdir(uploadsDir, { recursive: true });
+  // Vercel Serverless Bypass: Use Catbox CDN for generic image/video hosting
+  // Works without API keys, hosts up to 200MB reliably for production media
+  const cdnData = new FormData();
+  cdnData.append("reqtype", "fileupload");
+  cdnData.append("fileToUpload", file);
 
-  const timestamp = Date.now();
-  const ext = file.name.split(".").pop();
-  const filename = `${timestamp}_${Math.random().toString(36).substring(7)}.${ext}`;
-  const filepath = path.join(uploadsDir, filename);
+  try {
+    const res = await fetch("https://catbox.moe/user/api.php", {
+      method: "POST",
+      body: cdnData,
+    });
 
-  const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-  await writeFile(filepath, buffer);
+    if (!res.ok) throw new Error("CDN upload rejected");
 
-  return `/uploads/${filename}`;
+    const url = await res.text();
+    return url.trim();
+  } catch (error) {
+    console.error("Upload Error:", error);
+    throw new Error("Erreur serveur lors de l'upload.");
+  }
 }
