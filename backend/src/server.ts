@@ -42,6 +42,10 @@ app.post("/api/rpc", async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`🚀 API backend listening on http://127.0.0.1:${PORT}`);
-});
+if (process.env.NODE_ENV !== "production" && process.env.VERCEL !== "1") {
+    app.listen(PORT, () => {
+        console.log(`🚀 API backend listening on http://127.0.0.1:${PORT}`);
+    });
+}
+
+export default app;
