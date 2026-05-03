@@ -23,7 +23,7 @@ export default async function Home() {
   settingsRaw.forEach((st: { key: string; value: string }) => { s[st.key] = st.value; });
 
   const [projects, services, testimonials, stats, caseStudies, galleryItems, djGenres, djEquipment, djPackages] = await Promise.all([
-    prisma.project.findMany({ orderBy: { order: "asc" }, include: { category: true } }).then(res => res.map(p => ({ ...p, category: p.category?.name || "uncategorized" }))),
+    prisma.project.findMany({ orderBy: { order: "asc" }, include: { category: true } }).then((res: any[]) => res.map((p: any) => ({ ...p, category: p.category?.name || "uncategorized" }))),
     prisma.service.findMany({ where: { active: true }, orderBy: { order: "asc" } }),
     prisma.testimonial.findMany({ where: { active: true }, orderBy: { order: "asc" } }),
     prisma.statistic.findMany({ where: { active: true }, orderBy: { order: "asc" } }),
