@@ -1,0 +1,71 @@
+{
+    "nav": {
+        "home": "Accueil",
+        "about": "À propos",
+        "services": "Services",
+        "gallery": "Galerie",
+        "projects": "Projets",
+        "blog": "Blog",
+        "contact": "Contact"
+    },
+    "hero": {
+        "greeting": "Bonjour, je suis",
+        "name": "Mohamed Bouliani",
+        "title": "Professionnel Créatif Pluridisciplinaire",
+        "subtitle": "Design / Développement / Médias / Événements",
+        "cta": "Voir mes travaux"
+    },
+    "about": {
+        "title": "À propos",
+        "subtitle": "Mon histoire",
+        "philosophy": "Philosophie",
+        "timeline": "Parcours"
+    },
+    "services": {
+        "title": "Services",
+        "subtitle": "Ce que je propose"
+    },
+    "gallery": {
+        "title": "Galerie",
+        "subtitle": "Vitrine Créative",
+        "search": "Rechercher des projets...",
+        "filter": "Filtrer",
+        "sort": "Trier par",
+        "latest": "Récents",
+        "popular": "Populaires",
+        "all": "Toutes les catégories"
+    },
+    "projects": {
+        "title": "Projets",
+        "featured": "Projets en vedette",
+        "problem": "Le problème",
+        "solution": "La solution",
+        "result": "Le résultat",
+        "tools": "Outils utilisés",
+        "related": "Projets similaires",
+        "viewProject": "Voir le projet"
+    },
+    "blog": {
+        "title": "Blog",
+        "subtitle": "Réflexions & Idées",
+        "readMore": "Lire la suite"
+    },
+    "contact": {
+        "title": "Me contacter",
+        "subtitle": "Travaillons ensemble",
+        "name": "Votre nom",
+        "email": "Votre email",
+        "subject": "Sujet",
+        "message": "Votre message",
+        "send": "Envoyer",
+        "success": "Message envoyé avec succès !",
+        "error": "Échec de l'envoi du message."
+    },
+    "common": {
+        "loading": "Chargement...",
+        "error": "Une erreur est survenue",
+        "noResults": "Aucun résultat trouvé",
+        "viewAll": "Voir tout",
+        "backToHome": "Retour à l'accueil"
+    }
+}

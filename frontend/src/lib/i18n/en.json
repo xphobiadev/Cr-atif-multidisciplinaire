@@ -1,0 +1,71 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "gallery": "Gallery",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Mohamed Bouliani",
+    "title": "Multi-disciplinary Creative Professional",
+    "subtitle": "Design / Development / Media / Events",
+    "cta": "View My Work"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "My Story",
+    "philosophy": "Philosophy",
+    "timeline": "Journey"
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "What I Offer"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "Creative Showcase",
+    "search": "Search projects...",
+    "filter": "Filter",
+    "sort": "Sort by",
+    "latest": "Latest",
+    "popular": "Popular",
+    "all": "All Categories"
+  },
+  "projects": {
+    "title": "Projects",
+    "featured": "Featured Projects",
+    "problem": "The Problem",
+    "solution": "The Solution",
+    "result": "The Result",
+    "tools": "Tools Used",
+    "related": "Related Projects",
+    "viewProject": "View Project"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Thoughts & Insights",
+    "readMore": "Read More"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Let's work together",
+    "name": "Your Name",
+    "email": "Your Email",
+    "subject": "Subject",
+    "message": "Your Message",
+    "send": "Send Message",
+    "success": "Message sent successfully!",
+    "error": "Failed to send message."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "noResults": "No results found",
+    "viewAll": "View All",
+    "backToHome": "Back to Home"
+  }
+}

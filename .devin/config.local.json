@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Exec(npm run)",
-      "Exec(taskkill)",
-      "Exec(npx kill-port)"
-    ]
-  }
-}

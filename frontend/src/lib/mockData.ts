@@ -1,0 +1,71 @@
+// Mock data used as fallback when Supabase is unavailable
+
+export const mockProjects = [
+    {
+        id: "mock-1",
+        slug: "brand-identity-design",
+        title: "Brand Identity Design",
+        subtitle: "Complete brand overhaul for tech startup",
+        categoryId: null,
+        category: null,
+        image: "/placeholder-project.jpg",
+        images: [],
+        tags: "branding,logo,identity",
+        tools: "Illustrator,Photoshop",
+        description: "A comprehensive brand identity project.",
+        problem: "The client needed a modern, cohesive brand identity.",
+        solution: "Created a full brand system including logo, colors, and typography.",
+        result: "50% increase in brand recognition within 3 months.",
+        status: "published",
+        color: "cyan",
+        is_featured: true,
+        featured: true,
+        order: 0,
+        createdAt: new Date("2024-01-15"),
+        updatedAt: new Date("2024-01-15"),
+    },
+    {
+        id: "mock-2",
+        slug: "web-platform-redesign",
+        title: "Web Platform Redesign",
+        subtitle: "Modern SaaS dashboard redesign",
+        categoryId: null,
+        category: null,
+        image: "/placeholder-project.jpg",
+        images: [],
+        tags: "web,ui,ux",
+        tools: "Figma,Next.js",
+        description: "Redesigned a complex SaaS dashboard.",
+        problem: "Users found the existing dashboard difficult to navigate.",
+        solution: "Redesigned the entire UX with a focus on clarity.",
+        result: "User engagement increased by 40%.",
+        status: "published",
+        color: "rose",
+        is_featured: false,
+        featured: false,
+        order: 1,
+        createdAt: new Date("2024-02-20"),
+        updatedAt: new Date("2024-02-20"),
+    },
+];
+
+export const mockCategories = [
+    { id: "mock-cat-1", name: "Branding", color: "cyan", order: 0, createdAt: new Date(), projects: [] },
+    { id: "mock-cat-2", name: "Web Design", color: "rose", order: 1, createdAt: new Date(), projects: [] },
+    { id: "mock-cat-3", name: "Photography", color: "amber", order: 2, createdAt: new Date(), projects: [] },
+];
+
+export const mockBlogPosts = [
+    {
+        id: "mock-blog-1",
+        title: "The Art of Modern Design",
+        slug: "the-art-of-modern-design",
+        content: "Design is not just how it looks, but how it works...",
+        excerpt: "A deep dive into modern design principles.",
+        image: "/placeholder-blog.jpg",
+        status: "published",
+        publishedAt: new Date("2024-03-01"),
+        createdAt: new Date("2024-03-01"),
+        updatedAt: new Date("2024-03-01"),
+    },
+];
